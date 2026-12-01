@@ -148,3 +148,60 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   MOTION & INTERACTION POLISH
+========================================= */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Better button interaction */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 3px;
+}
+
+/* Glass panel hover refinement */
+.glass-card,
+.glass-hero {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Subtle selection color */
+::selection {
+  color: #ffffff;
+  background: rgb(56 189 248 / 0.35);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
